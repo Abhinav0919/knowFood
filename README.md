@@ -2,7 +2,7 @@
 
 Know your food better. Type the barcode of any packed food and see its Nutri-Score, calories, sugar, fat, protein and ingredients in one place.
 
-LIVE DEMO = https://abhinav0919.github.io/knowFood/
+**Live demo:** [abhinav0919.github.io/knowFood](https://abhinav0919.github.io/knowFood/)
 
 ## Features
 
@@ -27,7 +27,7 @@ LIVE DEMO = https://abhinav0919.github.io/knowFood/
 
 1. Download or clone this repository:
    ```
-   git clone [https://github.com/Abhinav0919/knowFood.git.]
+   git clone https://github.com/Abhinav0919/knowFood.git
    ```
 2. Open the folder in VS Code.
 3. Open `index.html` with the Live Server extension (or just open it in your browser).
@@ -64,9 +64,10 @@ Open Food Facts is filled in by volunteers, so some products have missing inform
 
 Product data is from [Open Food Facts](https://world.openfoodfacts.org) and is available under the Open Database License (ODbL).
 
-##IMAGES
-<img width="1920" height="1080" alt="Screenshot (150)" src="https://github.com/user-attachments/assets/8232b02d-e078-4c07-a91f-8a050b951863" />
-<img width="1920" height="1080" alt="Screenshot (149)" src="https://github.com/user-attachments/assets/c7aef9df-b886-4469-a3ec-42e90773b92b" />
+## Screenshots
+
+<img width="1920" height="1080" alt="KnowFood screenshot 1" src="https://github.com/user-attachments/assets/8232b02d-e078-4c07-a91f-8a050b951863" />
+<img width="1920" height="1080" alt="KnowFood screenshot 2" src="https://github.com/user-attachments/assets/c7aef9df-b886-4469-a3ec-42e90773b92b" />
 
 ## Author
 
