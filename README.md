@@ -27,7 +27,7 @@ LIVE DEMO = https://abhinav0919.github.io/knowFood/
 
 1. Download or clone this repository:
    ```
-   git clone https://github.com/YOUR-USERNAME/YOUR-REPO-NAME.git
+   git clone [https://github.com/Abhinav0919/knowFood.git.]
    ```
 2. Open the folder in VS Code.
 3. Open `index.html` with the Live Server extension (or just open it in your browser).
