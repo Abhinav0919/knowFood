@@ -1,58 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>knowFood</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KnowFood: read any food packet by its barcode</title>
+  <meta name="description" content="Type or scan the barcode of a packed food and see its Nutri-Score, calories, sugar, fat, protein, salt and ingredients.">
+  <meta name="theme-color" content="#ffc91f">
+  <meta property="og:title" content="KnowFood">
+  <meta property="og:description" content="Type or scan a barcode. See what is in the packet.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23ffc91f'/%3E%3Cpath d='M6 7h3v18H6zM11 7h1v18h-1zM14 7h4v18h-4zM20 7h1v18h-1zM23 7h3v18h-3z' fill='%231b1a17'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body id="top">
-  <nav class="sidebar">
-  <h3>KnowFood</h3>
+<body>
 
-  <a href="#top" class="side-link">Home</a>
+  <div class="packet">
+    <header class="wrap top">
+      <a class="logo" href="./">KnowFood</a>
+      <nav aria-label="Main">
+        <a href="#score">Nutri-Score</a>
+        <a href="https://github.com/Abhinav0919/knowFood" target="_blank" rel="noopener">Code on GitHub</a>
+      </nav>
+    </header>
 
-  <p class="side-title">Contact us</p>
-  <a href="https://github.com/Abhinav0919" target="_blank" rel="noopener" class="side-link">GitHub</a>
-  <a href="https://www.linkedin.com/in/abhinav-pandey19" target="_blank" rel="noopener" class="side-link">LinkedIn</a>
-</nav>
-<section class="welcome">
-  <h1>Welcome to KnowFood</h1>
-  <p>
-    Know your food better. Type the barcode of any packed food,
-    and see its Nutri-Score, calories, sugar, fat, protein and
-    ingredients in one place.
-  </p>
-</section>
-    <div class="main">
-    <div class= "container">
-    <h1 id="h1">KNOW YOUR FOOD</h1>
-    <label for="barcode">PRODUCT BARCODE</label>
-    <input id="barcode" type="text" inputmode="numeric" placeholder="enter the barcode">
-    <button id="btn">GET DETAILS</button>
-    </div>
-    <div id="status" class="status" aria-live="polite"></div>
-    <div class="result hidden"></div>
-    <div class="info-box">
-  <h3>What is Nutri-Score?</h3>
-  <p>
-    Nutri-Score is a label that tells you how healthy a food is.
-    It gives a letter from A to E.
-  </p>
+    <main class="wrap hero">
+      <div class="hero-text">
+        <h1>Turn the packet over. Type the number under the bars.</h1>
+        <p>KnowFood looks it up and shows the calories, sugar, fat, salt and ingredients in letters you can actually read.</p>
+      </div>
 
-  <div class="scale">
-    <span class="grade grade-a">A</span>
-    <span class="grade grade-b">B</span>
-    <span class="grade grade-c">C</span>
-    <span class="grade grade-d">D</span>
-    <span class="grade grade-e">E</span>
+      <form id="form" class="label" novalidate>
+        <svg id="bars" class="bars" viewBox="0 0 95 40" preserveAspectRatio="none" aria-hidden="true"></svg>
+
+        <label for="barcode">Barcode number</label>
+        <input id="barcode" type="text" inputmode="numeric" autocomplete="off" maxlength="20"
+               placeholder="8 to 14 digits" aria-describedby="status">
+
+        <div class="actions">
+          <button id="btn" class="btn" type="submit">Show what's inside</button>
+          <button id="scanBtn" class="btn btn-plain" type="button" hidden>Scan with camera</button>
+        </div>
+
+        <p id="status" class="status" role="status"></p>
+
+        <p id="recentTitle" class="try-title">No packet nearby? Try one of these</p>
+        <div id="recent" class="try"></div>
+      </form>
+    </main>
   </div>
 
-  <p><strong>A</strong> = best (healthiest choice)</p>
-  <p><strong>E</strong> = worst (least healthy choice)</p>
-</div>
+  <section id="result" class="wrap result" tabindex="-1" aria-label="Product details" hidden></section>
+
+  <section id="score" class="wrap score">
+    <h2>One letter, from A to E</h2>
+    <p>Nutri-Score compares foods by what is in 100 g of them. Fibre, protein and fruit push the letter towards A. Sugar, salt, saturated fat and calories push it towards E. Use it to compare two similar packets, not to judge a whole meal.</p>
+    <ol class="scale">
+      <li class="a"><b>A</b><span>Best</span></li>
+      <li class="b"><b>B</b><span>Good</span></li>
+      <li class="c"><b>C</b><span>Average</span></li>
+      <li class="d"><b>D</b><span>Poor</span></li>
+      <li class="e"><b>E</b><span>Worst</span></li>
+    </ol>
+  </section>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Product data comes from <a href="https://world.openfoodfacts.org" target="_blank" rel="noopener">Open Food Facts</a>, where volunteers type it in from packets. It can be old or wrong. If you have an allergy, trust the packet in your hand.</p>
+      <p>Made by Abhinav Pandey. <a href="https://github.com/Abhinav0919" target="_blank" rel="noopener">GitHub</a> <a href="https://www.linkedin.com/in/abhinav-pandey19" target="_blank" rel="noopener">LinkedIn</a></p>
     </div>
-<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
-<script src="script.js"></script>
+  </footer>
+
+  <dialog id="scanner" class="scanner" aria-label="Scan a barcode">
+    <video id="camera" playsinline muted></video>
+    <p>Hold the barcode flat, inside the picture.</p>
+    <button id="closeScan" class="btn" type="button">Close camera</button>
+  </dialog>
+
+  <script src="script.js"></script>
 </body>
 </html>

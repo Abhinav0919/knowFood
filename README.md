@@ -1,174 +1,80 @@
-<div align="center">
+# KnowFood
 
-# 🥫 KnowFood
+Type or scan the barcode of a packed food and see its Nutri-Score, calories, sugar, fat, protein, salt and ingredients.
 
-**Know your food better.**
-Type the barcode of any packed food and see its Nutri-Score, calories, sugar, fat, protein and ingredients in one place.
+**[Open the live site](https://abhinav0919.github.io/knowFood/)**
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Open_App-2ea44f?style=for-the-badge)](https://abhinav0919.github.io/knowFood/)
+Built with plain HTML, CSS and JavaScript. No framework, no build step, no API key. The data comes from [Open Food Facts](https://world.openfoodfacts.org).
 
-![HTML](https://img.shields.io/badge/HTML5-E34F26?style=flat&logo=html5&logoColor=white)
-![CSS](https://img.shields.io/badge/CSS3-1572B6?style=flat&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat&logo=javascript&logoColor=black)
-![Axios](https://img.shields.io/badge/Axios-5A29E4?style=flat&logo=axios&logoColor=white)
-![Open Food Facts](https://img.shields.io/badge/Data-Open_Food_Facts-85744C?style=flat)
+## What it does
 
-</div>
+- Draws the barcode as you type the number. A finished 13-digit code is a real EAN-13 barcode that a scanner can read.
+- Shows calories, fat, saturated fat, sugar, protein and salt in a table like the one on a packet, with a Low, Moderate or High mark where Open Food Facts gives one.
+- Shows the Nutri-Score letter from A to E, the ingredients and the product type.
+- Scans with the camera in browsers that have `BarcodeDetector`, such as Chrome on Android. In other browsers the button stays hidden.
+- Remembers your last 5 products in your own browser.
+- Uses the barcode's check digit to tell a typing mistake apart from a product that is missing in the database.
+- Works on phones, with a keyboard, and with reduced motion turned on.
 
----
+## Try these barcodes
 
-## 📑 Contents
+| Barcode | Product |
+|---|---|
+| `8901058000290` | Maggi |
+| `8901262151306` | Amul Kool Cafe |
+| `3017620422003` | Nutella |
 
-- [Screenshots](#-screenshots)
-- [Features](#-features)
-- [What you can see](#-what-you-can-see)
-- [Built with](#%EF%B8%8F-built-with)
-- [How to run](#-how-to-run)
-- [Try these barcodes](#-try-these-barcodes)
-- [How it works](#%EF%B8%8F-how-it-works)
-- [Project structure](#-project-structure)
-- [Things I learned](#-things-i-learned)
-- [Ideas for later](#-ideas-for-later)
-- [Credits](#-credits)
-- [Author](#-author)
+## Run it on your computer
 
-## 📸 Screenshots
+```bash
+git clone https://github.com/Abhinav0919/knowFood.git
+```
 
-<p align="center">
-  <img width="49%" alt="KnowFood screenshot 1" src="https://github.com/user-attachments/assets/8232b02d-e078-4c07-a91f-8a050b951863" />
-  <img width="49%" alt="KnowFood screenshot 2" src="https://github.com/user-attachments/assets/c7aef9df-b886-4469-a3ec-42e90773b92b" />
-</p>
+Open the folder in VS Code and start `index.html` with the Live Server extension. You need internet, because the product data is online.
 
-## ✨ Features
-
-- 🔍 Search a product by its barcode
-- ⌨️ Press **Enter** or click **Get Details**
-- 🟢 Nutri-Score badge with color (A = best, E = worst)
-- 🗂️ Nutrition details shown as easy info cards
-- ✅ Input check with a clear error message for a wrong barcode
-- ⏳ Loading, "not found" and "no internet" messages
-- 🔒 The button is disabled while a search is running, so it can't be clicked twice
-- 🧭 Sidebar with Home, GitHub and LinkedIn links
-- 📱 Responsive design: the sidebar moves to the top on small screens
-
-## 🧾 What you can see
-
-For each product the app shows its image, name, brand and Nutri-Score, plus these info cards (nutrition values are per 100 g):
-
-| Card | What it shows |
-|------|---------------|
-| Brand | Who makes the product |
-| Quantity | Pack size |
-| Calories | Energy in kcal |
-| Sugar | Sugar in grams |
-| Fat | Fat in grams |
-| Protein | Protein in grams |
-| Salt | Salt in grams |
-| Categories | Product type, such as snacks or spreads |
-| Ingredients | The full ingredient list |
-
-### Nutri-Score
-
-| Grade | Meaning |
-|:-----:|---------|
-| **A** | Best nutritional quality |
-| **B** | Good |
-| **C** | Average |
-| **D** | Poor |
-| **E** | Worst nutritional quality |
-
-## 🛠️ Built with
-
-- **HTML** for the page structure
-- **CSS** for the styling and responsive layout
-- **JavaScript** for the app logic
-- [**Axios**](https://axios-http.com/) for API requests
-- [**Open Food Facts API**](https://openfoodfacts.github.io/openfoodfacts-server/api/) for product data
-
-## 🚀 How to run
-
-1. Download or clone this repository:
-   ```bash
-   git clone https://github.com/Abhinav0919/knowFood.git
-   ```
-2. Open the folder in VS Code.
-3. Open `index.html` with the Live Server extension (or just open it in your browser).
-4. Type a barcode and click **Get Details**.
-
-> [!NOTE]
-> You need an internet connection, because the data comes from the API. No API key or sign-up is needed.
-
-## 🧪 Try these barcodes
-
-- `3017620422003`
-- `8901262151306`
-
-You can find more barcodes on the back of any packed food, or browse [Open Food Facts](https://world.openfoodfacts.org).
-
-## ⚙️ How it works
+## How it works
 
 ```mermaid
 flowchart LR
-    A[Type barcode] --> B{Valid?<br/>8 to 14 digits}
-    B -- No --> C[Show error]
-    B -- Yes --> D[Request to Open Food Facts<br/>with Axios]
-    D --> E{Product found?}
-    E -- No --> F[Show 'not found']
-    E -- Yes --> G[buildFacts]
-    G --> H[showResult]
+    A[Type or scan] --> B{8 to 14 digits?}
+    B -- No --> C[Explain the mistake]
+    B -- Yes --> D[Ask Open Food Facts]
+    D --> E{Found?}
+    E -- Yes --> F[Show the product]
+    E -- No --> G{Check digit OK?}
+    G -- Yes --> H[Product is not in the database]
+    G -- No --> I[A digit is probably wrong]
 ```
 
-1. You type a barcode and click the button (or press Enter).
-2. The app checks that the barcode is valid (8 to 14 digits).
-3. It sends a request to the Open Food Facts API with Axios:
-   ```
-   https://world.openfoodfacts.org/api/v3.6/product/<barcode>.json
-   ```
-4. The details are put in a list (`buildFacts`).
-5. The page shows the product image, name, brand, Nutri-Score and the info cards (`showResult`).
+| File | Job |
+|---|---|
+| `index.html` | The page |
+| `style.css` | Colours, layout and phone view |
+| `script.js` | Barcode drawing, API request, result, recent products, camera |
 
-## 📁 Project structure
+## What changed in the December 2026 update
 
-```
-knowFood/
-├── index.html   # Page layout: sidebar, search box and result area
-├── style.css    # Styles, Nutri-Score colors and responsive layout
-├── script.js    # Fetching data, building the info cards and error handling
-└── README.md
-```
+- **Nutrition values are back.** Version 3.6 of the API moved them from `nutriments` to `nutrition.aggregated_set`, so the old page could no longer show calories, sugar or fat.
+- A missing product now says so. Before, it showed "Server error (404)".
+- Products with an "unknown" Nutri-Score no longer get a badge.
+- Axios was replaced with the browser's own `fetch`, so there is no outside script to load.
+- New design, camera scanning, recent products and check digit.
 
-## 📚 Things I learned
+## What I learned
 
-- Fetching data from an API with `async` / `await`
-- Handling errors with `try` / `catch` / `finally`
-- Building page elements with JavaScript (`createElement`, `appendChild`)
-- Using `forEach` to show a list of items
-- Making a responsive layout with `@media`
+- An API can change its answer format, so a missing field should be noticed and not silently skipped
+- How EAN-13 barcodes store digits as bars, and how the check digit is calculated
+- `async` / `await`, timeouts, and different messages for different errors
+- Using `textContent` so text from an API cannot run as code
 
-## 💡 Ideas for later
+## Ideas for later
 
-- [ ] Scan barcodes with the phone camera
-- [ ] Search products by name, not just barcode
-- [ ] Save recent searches
+- [ ] Search by product name
 - [ ] Compare two products side by side
-- [ ] Dark mode
+- [ ] Hindi version
 
-> [!NOTE]
-> Open Food Facts is filled in by volunteers, so some products have missing information. If a detail is missing, its card is not shown.
+## Credits
 
-## 🙏 Credits
+Product data is from [Open Food Facts](https://world.openfoodfacts.org), under the [Open Database License](https://opendatacommons.org/licenses/odbl/1-0/). Volunteers fill it in, so it can be incomplete or wrong. If you have an allergy, trust the packet.
 
-Product data is from [Open Food Facts](https://world.openfoodfacts.org) and is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/).
-
-## 👤 Author
-
-**Abhinav Pandey**
-
-[![GitHub](https://img.shields.io/badge/GitHub-Abhinav0919-181717?style=flat&logo=github)](https://github.com/Abhinav0919)
-[![LinkedIn](https://img.shields.io/badge/LinkedIn-abhinav--pandey19-0A66C2?style=flat&logo=linkedin)](https://www.linkedin.com/in/abhinav-pandey19)
-
-<div align="center">
-
-⭐ If you found this project useful, give it a star!
-
-</div>
+Made by **Abhinav Pandey**: [GitHub](https://github.com/Abhinav0919), [LinkedIn](https://www.linkedin.com/in/abhinav-pandey19)
